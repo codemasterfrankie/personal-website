@@ -2,7 +2,7 @@
 layout: page.liquid
 title: About
 header: About
-currently-reading: One Day, by David Nicholls
+currently-reading: House of Leaves, by Mark Z. Danielewski
 ---
 
 # {{ header }}
@@ -12,22 +12,25 @@ Upon completing their sophomore year at Drexel University, Jaden took the opport
         
 ## Experience
 
-[_Resume_](https://docs.google.com/document/d/1qJfGyytL9OpgfH8Rv-G3AmQy41-RvwVO51-8LwlMBl0/edit?usp=sharing)
+[_Resume_](https://drive.google.com/file/d/1WlKQerTMJWWJ-Wx-AHfdEwTLwa-TX_UE/view?usp=sharing)
 
 ## Reading List
 
-CURRENTLY READING
+_Currently Reading_
 - _{{ currently-reading }}_
 
+---
 
-NON-FICTION
+_Non-fiction_
 - _Enshitification, by Cory Doctorow_
 - _Hannah's Forhead and Other Horror Stories, by David Thorne (satire)_
 - _Strong Female Character, by Fern Brady_
 - _Talking to Strangers, by Malcolm Gladwell_
 
+---
 
-FICTION
+_Fiction_
+- _One Day, by David NichollsOne Day_
 - _Omon Ra, by Victor Pelevin_
 - _Gone Girl, by Gillian Flynn_
 - _The Answers, by Catherine Lacey_

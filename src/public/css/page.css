@@ -150,6 +150,11 @@ p {
 
 }
 
+em {
+    margin-left: var(--side-margin);
+    margin-right: var(--side-margin);
+}
+
 .multicol-gallery {
     margin-top: var(--margin);
     columns: 25rem;
@@ -236,4 +241,8 @@ hr:before, hr:after {
     place-items: center;
     margin: auto;
 
+}
+
+hr {
+    margin-inline: var(--side-margin);
 }
