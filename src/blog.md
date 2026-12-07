@@ -6,13 +6,24 @@ pagination:
   alias: blog
 ---
 
-<ul>
-  {%- for post in collections.blog | reverse -%}
-    <li>
-      <h3><a href="{{ post.url | url }}">{{ post.data.title }}</a> | {{ post.date }}</h3>
-      {% if post.data.teaser %}
-        <p>{{ post.data.teaser }}</p>
-      {% endif %} 
-    </li>
-  {%- endfor -%}
-</ul>
+{% block content %}
+<article>
+<a href="/blog">back to blog</a>;
+
+<header>
+<h1>{{ title }}</h1>
+<time dateTime="{{ date | dateIso }}">
+{{ date | dateIso }}
+</time>
+{% if description %}
+<p>{{ description }}</p>
+{% endif %}
+</header>
+
+<div class="content">
+{{ content | safe }}
+</div>
+
+<a href="/blog">back to blog</a>
+</article>
+{% endblock %}
