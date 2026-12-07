@@ -10,7 +10,7 @@ header: Things I Found on The Internet
 - [_The Library of Babel_](https://libraryofbabel.info/)
 - [_The Useless Website_](https://theuselessweb.com/)
 - [_The "Cheap" Web_](https://potato.cheap/)
-- [_The Pudding_](https://pudding.cool/projects/clocks/songs/)
+- [_The Pudding_](https://pudding.cool)
 
 ## Newsletters
 
