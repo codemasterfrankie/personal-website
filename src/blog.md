@@ -1,29 +1,15 @@
 ---
-layout: blog.liquid
-pagination:
-  data: collections.blog
-  size: 10
-  alias: blog
+layout: page.liquid
+title: blog
+header: BLOG
 ---
 
-{% block content %}
-<article>
-<a href="/blog">back to blog</a>;
+# {{ header }}
 
-<header>
-<h1>{{ title }}</h1>
-<time dateTime="{{ date | dateIso }}">
-{{ date | dateIso }}
-</time>
-{% if description %}
-<p>{{ description }}</p>
-{% endif %}
-</header>
+<ul>
+{%- for post in collections.post -%}
+  {% include 'post-card.liquid' %}
+{%- endfor -%}
+</ul>
 
-<div class="content">
-{{ content | safe }}
-</div>
 
-<a href="/blog">back to blog</a>
-</article>
-{% endblock %}
