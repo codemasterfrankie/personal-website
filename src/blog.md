@@ -1,7 +1,7 @@
 ---
 layout: page.liquid
 title: blog
-header: BLOG
+header: Blog
 ---
 
 # {{ header }}
