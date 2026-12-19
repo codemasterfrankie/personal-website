@@ -13,7 +13,7 @@ export default function (eleventyConfig) {
 			const text = firstP.replace(/<[^>]*>/g, '').trim(); // regex
 			if (text.length <= max) return `<p>${text}</p>`;
 
-			return `<p>${text.slice(0, text.lastIndexOf(' ', max))}</p>`;
+			return `<p class="blurb">${text.slice(0, text.lastIndexOf(' ', max))} ...</p>`;
 	}
 	// collection of posts tagged "posts", newest first
 	eleventyConfig.addCollection("post", function(collectionApi) {

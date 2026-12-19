@@ -1,24 +1,189 @@
+/* ### variables ### */
+
 :root {
-    --sans: "Atlas Grotesk", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
-    --font-size-giant: clamp(3rem);
-    --font-size-large: clamp(1.5rem);
-    --font-size-medium: clamp(1rem);
-    --font-size-small: clamp(15px);
     --font-weight-bold: 900;
     --font-weight-normal: 400;
-    --font-weight-thin: 100;
-    --margin: 16px;    
+    --font-weight-thin: 100;   
     --white: #EFEFEF;
     --black: #191919;
-    --side-margin: 64px;
+    --gray: rgb(51, 51, 51);
+    --top-margin: 16px; 
+    --side-margin: 128px;
+    --arrow-offset: -32px; /* distance from arrow to the text for lists, etc */
 }
 
-.top-nav {
-    list-style-type: none;
-    float: right;
-    margin: var(--margin) var(--margin) var(--margin) var(--margin);
-    display: flex;
+/* ### general styling ### */
+
+body {
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    margin: 0;
     padding: 0;
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.4;
+    word-wrap: break-word;
+    min-height: 100vh;
+    display: flex; /* keeps nav content footer order */
+    flex-direction: column; /* keeps nav content footer order... somehow */
+}
+
+/* ### page content ### */
+
+main {
+    margin-inline: var(--side-margin);
+    font-size: 24px;
+    flex: 1; /* keeps footer at bottom of home page; fills space leftover on vertical axis */
+}
+
+h1 {
+    font-size: 48px;
+    font-weight: var(--font-weight-bold);
+}
+
+h2 {
+    /*margin-inline: var(--side-margin);*/
+    font-weight: var(--font-weight-normal);
+    font-size: 36px;
+}
+
+a {
+    font-weight: var(--font-weight-thin);
+    font-size: 24px;
+    color: inherit; /* makes links same color as other text */
+}
+
+/* for blog, opaque excerpts */
+.blurb {
+    opacity: 0.5;
+}
+
+.footer {
+    position: static;
+    text-align: center;
+    padding-block: var(--top-margin);
+    font-size: 16px;
+    width: 100%;
+    left: 0; /* need this to center fully, for some reason */
+    bottom: 0;
+}
+
+/* ### anything with arrows ### */
+
+main ul {
+    list-style: none; /* setting base line list */
+    padding: 0;
+}
+
+main li {
+    margin-block: var(--top-margin);
+    position: relative;
+}
+
+.blog-post-card-title {
+    position: relative;
+}
+
+main li::before, .blog-post-card-title::before {
+    content: "\21D2";
+    position: absolute;
+    left: var(--arrow-offset);
+}
+
+/* ### back button, blog posts ### */
+
+.back-button {
+    padding-block: 10px; /* space from nav text to edge */
+    
+    margin-inline: var(--top-margin);
+    opacity: 0.5;
+    text-decoration: none;
+    display: block;
+    position: sticky;
+    top: 0;
+}
+
+.back-button:hover::before {
+    transform: translateX(-5px);
+}
+
+.back-button::before {
+    left: var(--arrow-offset);
+    display: inline-block;
+    content: "\21D0"; /* opposite of other arrow buttons, pointing left! */
+    transition: transform .3s ease-in-out;
+}
+
+/* centers the "more posts" button on each blog post */
+.center {
+    display: block;
+    text-align: center;
+    margin-block: var(--top-margin); /* why does not inherit? */
+}
+
+/* ### art page ### */
+
+.multicol-gallery {
+    columns: 25rem;
+    column-gap: 0;
+
+    & li {
+        margin: 0; /* aligns top images for some reason */
+        padding: 1rem;
+    }
+
+    & li::before {
+    content: none; 
+    }
+
+    & .gallery-object-content {
+        position: relative;
+        margin: 0; /* important! */
+    }
+
+    & img {
+        display: block;
+        width: 100%;
+        height: auto;
+        transition: 0.3s ease;
+    }
+
+    /* fade img out when hovering */
+    & .gallery-object-content:hover img {
+        opacity: 0.3;
+    }
+
+    & .gallery-object-text {
+        position: absolute;
+        inset: 0; /* puts text on image */
+        display: flex; /* ? */
+        align-items: center; /* centers vertically */
+        justify-content: center; /* centers horizontally */
+        opacity: 0;
+        transition: 0.3s ease; /* speed to fade in text */
+    }
+
+    /* fade text in when hovering on img */
+    & .gallery-object-content:hover .gallery-object-text {
+        opacity: 1;
+    }
+}
+
+
+/* ### nav styling ### */
+/* note, nav is outside of main */
+
+.top-nav {
+    z-index: 1; /* specifies stack order of elements */
+    position: sticky;
+    top: 0;
+    background-color: var(--black);
+    padding-block: 10px; /* space from nav text to edge */
+    
+    display: flex;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: var(--font-weight-thin);
+    gap: 24px; /* ? */
 }
 
 .top-nav .navlink {
@@ -27,6 +192,7 @@
     color: var(--white);
 }
 
+/* sliding underline */
 .top-nav .navlink::after {
     content: ''; /*add content after element*/
     position: absolute; /*position absolute for pseudo-element*/
@@ -40,14 +206,9 @@
     transition: transform 0.2s ease-out; /* transition effect for the underline */
 }
 
-.top-nav .navlink:hover::after {
+.top-nav .navlink:hover::after, .top-nav .navlink.active::after {
     transform: scaleX(1); /* scale the underline on hover */
     transform-origin: bottom left; /* set transform origin */
-}
-
-.top-nav .navlink.active::after {
-    transform: scaleX(1); /* matches state when hovering */
-    transform-origin: bottom left;
 }
 
 /* the below was added by claude and I */
@@ -56,193 +217,17 @@
     transform-origin: bottom right;
 }
 
-.dropdown {
-    margin-top: var(--margin);
-    overflow: hidden;
-    max-width: 200px;    
-}
-
-.dropdown a {
-    padding-bottom: 3px;
-}
-
-/* should be hidden by defaule */
-.dropdown-content {
-    background-color: var(--black);
-    box-shadow: -10px 10px 10px 8px var(--black);
-    padding-left: var(--margin);
-    padding-bottom: var(--margin);
-    right: var(--margin);
-    position: absolute;
-    text-align: right;
-    /* Hide properties */
-    visibility: none; /* Prevent interaction */
-    opacity: 0; /* Fade out */
-    max-height: 0; /* Collapse height */
-    overflow: hidden; /* Hide overflow content */
-    
-    /* Transitions: Animate opacity and max-height */
-    transition: 
-        opacity 0.3s ease, 
-        max-height 0.4s ease, 
-        visibility 0.3s ease;
-}    
-
-.dropdown:hover .dropdown-content {
-    visibility: visible;
-    opacity: 1;
-    max-height: 800px;
-}
-
-/* claude and I */
-.dropdown:hover > .navlink::after {
-    transform: scaleX(1);
-    transform-origin: bottom left;
-}
-
-body {
-    margin: 0;
-    padding: 0;
-    background: var(--black);
-    color: var(--white);
-    word-wrap: break-word;
-    line-height: 1.4;
-    min-height: 100vh;
-}
-
-.header {
-    height: 25%;
-    padding: 0;
-    margin: 0;
-    text-align: center;
-    font-size: 30px;
-}
-    
-.footer {
-    text-align: center;
-    margin: 16px;
-
-}
-
-h1 {
-    margin: 0;
-    margin-left: var(--margin);
-    font-size: 48px;
-    font-family: var(--sans);
-    font-weight: 900;
-}
-
-h2 {
-    margin-top: 64px;
-    margin-left: var(--margin);
-    font-family: var(--sans);
-    font-weight: var(--font-weight-normal);
-    font-size: 36px;
-}
-
-p {
-    font-weight: var(--font-weight-thin);
-    font-size: var(--font-size-large);
-    font-size: 24px;
-    line-height: 1.4;
-    margin-left: var(--side-margin);
-    margin-right: var(--side-margin);
-
-}
-
-em {
-    margin-left: var(--side-margin);
-    margin-right: var(--side-margin);
-}
-
-.multicol-gallery {
-    margin-top: var(--margin);
-    columns: 25rem;
-    column-gap: 0;
-    padding-left: 4rem;
-    padding-right: 4rem;
-
-    & li {
-        margin: 0;
-        padding: 1rem;
-    }
-
-    & img {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
-}
-
-li.multicol-gallery-img::before {
-    content: none; 
-}
-
-ul {
-    list-style: none;
-}
-
-li {
-    margin: var(--margin);
-    font-weight: var(--font-weight-thin);
-    font-size: 24px;
-    color: var(--font-color);
-}
-
-li::before {
-    content: "\21D2";
-}
-
-a {
-    margin: var(--margin);
-    font-weight: var(--font-weight-thin);
-    font-size: 24px;
-    color: var(--font-color);
-}
-
-em {
-    margin: var(--margin);
-}
-
-a.internal {
-    margin: 0;
-}
-
-/*
-hr:before, hr:after {
-    content: '';
-    background: #FED279;
-    width: 22px;
-    height: 22px;
-    border: 1px solid #3F7963;
-    position: absolute;
-    bottom: 0;
-    transform: rotate(45deg) translatey(calc(50% + 3px));
-    transform-origin: center;
-    left: calc(5% + 11px);
-    z-index:2;
-}
-    */
-
-
-.smallParagraph {
-    font-size: var(--font-size-small);
-}
-
-.content {
-    display: grid;
-    grid-template-rows: repeat(12, 1fr);
-    
-}
-
-.center {
-    position: absolute;
+/* ### home page ### */
+.home-page-header {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
     justify-content: center;
-    place-items: center;
-    margin: auto;
-
 }
 
-hr {
-    margin-inline: var(--side-margin);
+code {
+    background-color: var(--gray);
+    padding-inline: 4px;
+    border-radius: 8px;
 }
