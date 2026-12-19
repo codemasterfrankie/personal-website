@@ -22,6 +22,11 @@ export default function (eleventyConfig) {
 		});
 	});
 
+	// for timezone of blog post dates
+	eleventyConfig.setLiquidOptions({
+		timezoneOffset: 0, // puts all dates in UTC
+	});
+
 	return {
 		passthroughFileCopy: true,
 		dir: {
