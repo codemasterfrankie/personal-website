@@ -13,10 +13,16 @@
 		{% include 'partials/nav.liquid' %}
 	{% endunless %}
 
+	<!-- settings for if showing back button, claude -->
+	{% if backLink %}
+		<a class="back-button" href="{{ backLink }}"><em> back</em></a>
+	{% endif %}
+
 	<main>
 	{{ content }}
+	</main>
 
 	{% include 'partials/footer.liquid' %}
-	</main>
+
 </body>
 </html>
