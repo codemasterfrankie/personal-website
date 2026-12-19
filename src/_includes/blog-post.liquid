@@ -1,15 +1,15 @@
 ---
 layout: page.liquid
 hideNav: TRUE
+backLink: /blog
 ---
 
 <article>
-  <a class="back-button" href="/blog">back</a>
   <h1>{{ title }}</h1>
   <p>{{ page.date | date: "%b %d, %Y" }}</p>
 
   {{ content }}
 
-  <a href="/blog">back</a>
+  <a class="center" href="/blog"><em>more posts</em></a>
 </article>
 
